@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Trophy } from 'lucide-react';
 
 interface ResilientImageProps {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
   fallbackTitle?: string;
@@ -11,12 +12,27 @@ interface ResilientImageProps {
 
 export function ResilientImage({
   src,
+  fallbackSrc,
   alt,
   className = '',
   fallbackTitle,
   loading = 'lazy',
 }: ResilientImageProps) {
+  const [activeSrc, setActiveSrc] = useState(src);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setActiveSrc(src);
+    setFailed(false);
+  }, [src]);
+
+  const handleError = () => {
+    if (fallbackSrc && activeSrc !== fallbackSrc) {
+      setActiveSrc(fallbackSrc);
+    } else {
+      setFailed(true);
+    }
+  };
 
   if (failed) {
     return (
@@ -35,11 +51,11 @@ export function ResilientImage({
 
   return (
     <img
-      src={src}
+      src={activeSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={handleError}
       className={className}
     />
   );

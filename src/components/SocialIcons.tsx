@@ -2,15 +2,13 @@ import React from 'react';
 
 export function ArenaLogoIcon({ className = 'w-6 h-6' }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M12 2L21 7V17L12 22L3 17V7L12 2Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path d="M8.5 14.5L12 8L15.5 14.5H8.5Z" fill="currentColor" />
-    </svg>
+    <img
+      src="/assets/aistudio/EarnArena_Transparent_Icon_02633b56.png"
+      alt="EarnArena"
+      width={1254}
+      height={1254}
+      className={`object-contain block ${className}`}
+    />
   );
 }
 

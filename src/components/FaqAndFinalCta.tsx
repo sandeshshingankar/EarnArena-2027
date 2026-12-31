@@ -29,16 +29,20 @@ export function FaqAndFinalCta({ onOpenArena }: FaqAndFinalCtaProps) {
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openIndex === idx;
+              const triggerId = `faq-trigger-${idx}`;
+              const panelId = `faq-panel-${idx}`;
               return (
                 <div
                   key={item.question}
                   className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden"
                 >
                   <button
+                    id={triggerId}
                     type="button"
                     onClick={() => toggleIndex(idx)}
                     aria-expanded={isOpen}
-                    className="w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-surface-container-low transition-colors duration-150"
+                    aria-controls={panelId}
+                    className="w-full min-h-[44px] p-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-surface-container-low transition-colors duration-150"
                   >
                     <span className="font-headline text-title-md text-on-surface">
                       {item.question}
@@ -51,7 +55,12 @@ export function FaqAndFinalCta({ onOpenArena }: FaqAndFinalCtaProps) {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-0">
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={triggerId}
+                      className="px-5 pb-5 pt-0"
+                    >
                       <p className="font-body text-body-md text-on-surface-variant">
                         {item.answer}
                       </p>
@@ -70,7 +79,7 @@ export function FaqAndFinalCta({ onOpenArena }: FaqAndFinalCtaProps) {
             A FEW MONTHS FROM NOW, YOU&apos;LL BE GLAD YOU STARTED.
           </h2>
           <p className="font-headline text-headline-md text-on-surface-variant uppercase max-w-2xl mx-auto mb-6">
-            YOUR NEXT BIG WIN STARTS WITH ONE REGISTRATION.
+            YOUR NEXT BIG WIN STARTS HERE.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
@@ -94,27 +103,27 @@ export function FaqAndFinalCta({ onOpenArena }: FaqAndFinalCtaProps) {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
             <button
               type="button"
               onClick={() => onOpenArena()}
-              className="magnetic-btn inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-electric-pink text-on-electric-pink font-label text-title-md uppercase hover:opacity-95 cursor-pointer whitespace-nowrap"
+              className="magnetic-btn ea-register-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-4 rounded-xl font-label text-title-md uppercase cursor-pointer sm:whitespace-nowrap"
             >
-              <span>ENTER THE ARENA — REGISTER NOW</span>
-              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+              <span className="relative z-10">Register Now</span>
+              <ArrowRight className="w-5 h-5 relative z-10 shrink-0" aria-hidden="true" />
             </button>
             <a
               href={EARNARENA_CONFIG.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-lg bg-surface-container-lowest border border-whatsapp-green text-on-surface font-label text-title-md uppercase hover:bg-whatsapp-green hover:text-on-whatsapp-green transition-colors duration-150 whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-4 rounded-lg bg-surface-container-lowest border border-whatsapp-green text-on-surface font-label text-title-md uppercase hover:bg-whatsapp-green hover:text-on-whatsapp-green transition-colors duration-150 sm:whitespace-nowrap"
             >
               <span>JOIN THE COMMUNITY</span>
             </a>
           </div>
 
           <p className="font-headline text-title-lg text-electric-lime uppercase tracking-wider">
-            ENTER. COMPETE. EARN.
+            A SIDE INCOME MARATHON
           </p>
           <p className="font-label text-label-md text-on-surface-variant uppercase mt-1">
             EARNARENA 2027

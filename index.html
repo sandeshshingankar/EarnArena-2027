@@ -3,27 +3,549 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EARNARENA 2027 — ENTER. COMPETE. EARN. | CyphrWeb × OUTS11</title>
+    <meta name="theme-color" content="#09090F" />
+    <title>EarnArena 2027 | Side Income Marathon by CyphrWeb × OUTS11</title>
     <meta
       name="description"
-      content="EARNARENA 2027 presented by CYPHRWEB × OUTS11. Compete across Coding, Marketing, and Sales in four 15-day Sprints. 120 reward opportunities and Top 50 interview shortlisting."
+      content="Join EarnArena 2027, the Side Income Marathon by CyphrWeb × OUTS11. Compete across Coding, Marketing & Sales in two sprints for rewards & interview calls."
     />
-    <meta property="og:title" content="EARNARENA 2027 — ENTER. COMPETE. EARN." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="CyphrWeb × OUTS11" />
+    <link rel="canonical" href="https://earnarena27.ai.studio/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/EarnArena_Transparent_Icon_02633b56.png" />
+    <link rel="apple-touch-icon" href="/assets/aistudio/EarnArena_Transparent_Icon_02633b56.png" />
+    <link rel="preload" as="image" href="/assets/aistudio/EarnArena_Transparent_Icon_02633b56.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EarnArena 2027" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://earnarena27.ai.studio/" />
+    <meta property="og:title" content="EarnArena 2027 | Side Income Marathon by CyphrWeb × OUTS11" />
     <meta
       property="og:description"
-      content="Your skills deserve more than just marks. Compete in Coding, Marketing, and Sales from 02 Feb to 18 Apr 2027. Registration: 01 Jan – 01 Feb 2027."
+      content="Compete across Coding, Marketing & Sales in two sprints. 60 reward recipients, 50 interview-call opportunities, and the opportunity to earn ₹10,000+."
     />
-    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://earnarena27.ai.studio/assets/aistudio/EarnArena_Transparent_Logo_61506365.png"
+    />
+    <meta property="og:image:alt" content="EarnArena 2027 — Side Income Marathon official logo" />
+
+    <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EarnArena 2027 | Side Income Marathon by CyphrWeb × OUTS11" />
+    <meta
+      name="twitter:description"
+      content="Compete across Coding, Marketing & Sales in two sprints. 60 reward recipients, 50 interview-call opportunities, and the opportunity to earn ₹10,000+."
+    />
+    <meta
+      name="twitter:image"
+      content="https://earnarena27.ai.studio/assets/aistudio/EarnArena_Transparent_Logo_61506365.png"
+    />
+    <meta name="twitter:image:alt" content="EarnArena 2027 — Side Income Marathon official logo" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Critical above-the-fold CSS: prevents any flash of unstyled SEO content on cold load, refresh, or slow networks -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html {
+        scroll-padding-top: 6.75rem;
+      }
+      @media (min-width: 640px) {
+        html { scroll-padding-top: 7.5rem; }
+      }
+      @media (min-width: 1280px) {
+        html { scroll-padding-top: 8rem; }
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #09090F;
+        color: #FFFFFF;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100%;
+        overflow-x: clip;
+      }
+      .ea-ssr-shell a { color: #00E5FF; text-decoration: none; }
+      .ea-ssr-shell a:hover { text-decoration: underline; }
+
+      /* Branded boot splash covering viewport until React + intro overlay paint cleanly */
+      #ea-boot-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        gap: 20px;
+        background:
+          radial-gradient(circle at 22% 18%, rgba(255, 33, 140, 0.22), transparent 46%),
+          radial-gradient(circle at 78% 82%, rgba(145, 70, 255, 0.24), transparent 46%),
+          #09090F;
+        transition: opacity 280ms ease-out;
+        opacity: 1;
+      }
+      #ea-boot-splash.is-ready {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ea-boot-badge {
+        width: 96px;
+        height: 96px;
+        border-radius: 24px;
+        background: #FFFFFF;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 48px rgba(255, 33, 140, 0.32), 0 0 18px rgba(0, 229, 255, 0.22);
+        animation: ea-boot-pulse 1.8s ease-in-out infinite;
+      }
+      .ea-boot-badge img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+      .ea-boot-title {
+        font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+        font-size: clamp(1.35rem, 4vw, 1.75rem);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #FFFFFF;
+        margin: 0;
+        text-align: center;
+      }
+      .ea-boot-sub {
+        font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #00E5FF;
+        margin: 6px 0 0;
+        text-align: center;
+      }
+      .ea-boot-track {
+        width: min(220px, 68vw);
+        height: 4px;
+        border-radius: 9999px;
+        background: #211C30;
+        overflow: hidden;
+        position: relative;
+      }
+      .ea-boot-bar {
+        position: absolute;
+        inset: 0;
+        width: 45%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #FF218C, #9146FF, #00E5FF);
+        animation: ea-boot-slide 1.15s ease-in-out infinite;
+      }
+      .ea-boot-slow-hint {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        font-size: 0.78rem;
+        line-height: 1.45;
+        color: #D1CBDD;
+        text-align: center;
+        opacity: 0;
+        animation: ea-boot-hint-in 450ms ease-out 2.8s forwards;
+      }
+      @keyframes ea-boot-pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 36px rgba(255, 33, 140, 0.28), 0 0 14px rgba(0, 229, 255, 0.18); }
+        50% { transform: scale(1.045); box-shadow: 0 0 58px rgba(255, 33, 140, 0.48), 0 0 24px rgba(0, 229, 255, 0.34); }
+      }
+      @keyframes ea-boot-slide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(260%); }
+      }
+      @keyframes ea-boot-hint-in {
+        from { opacity: 0; }
+        to { opacity: 0.9; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ea-boot-badge, .ea-boot-bar { animation: none; }
+        .ea-boot-bar { width: 100%; transform: none; }
+        #ea-boot-splash { transition: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* Polished dark-theme styles for pre-rendered semantic SEO content (visible if JS is disabled or slow) */
+      .ea-ssr-shell {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(255, 33, 140, 0.14), transparent 42%),
+          radial-gradient(circle at 82% 16%, rgba(0, 229, 255, 0.12), transparent 40%),
+          #09090F;
+        color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+      }
+      .ea-ssr-header {
+        border-bottom: 1px solid #2C2540;
+        background: rgba(9, 9, 15, 0.94);
+        padding: 14px 20px;
+      }
+      .ea-ssr-header-inner, .ea-ssr-main, .ea-ssr-footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .ea-ssr-header-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .ea-ssr-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #FFFFFF;
+      }
+      .ea-ssr-brand-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: #FFFFFF;
+        padding: 4px;
+        object-fit: contain;
+      }
+      .ea-ssr-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .ea-ssr-nav a { color: #D1CBDD; }
+      .ea-ssr-main {
+        flex: 1;
+        padding: 40px 20px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .ea-ssr-hero {
+        background: #15121F;
+        border: 1px solid #2C2540;
+        border-radius: 18px;
+        padding: 28px;
+      }
+      .ea-ssr-kicker {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 9999px;
+        background: #211C30;
+        border: 1px solid rgba(0, 229, 255, 0.45);
+        color: #00E5FF;
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .ea-ssr-h1 {
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+        line-height: 1.12;
+        margin: 0 0 12px;
+        color: #FFFFFF;
+      }
+      .ea-ssr-lead {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: #D1CBDD;
+        max-width: 720px;
+      }
+      .ea-ssr-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 16px;
+      }
+      .ea-ssr-card {
+        background: #15121F;
+        border: 1px solid #2C2540;
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .ea-ssr-card h2, .ea-ssr-card h3 {
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        margin: 0 0 10px;
+        font-size: 1.1rem;
+        color: #FFFFFF;
+      }
+      .ea-ssr-card p, .ea-ssr-card li {
+        margin: 0 0 8px;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #D1CBDD;
+      }
+      .ea-ssr-card ul { margin: 0; padding-left: 18px; }
+      .ea-ssr-card-cyan { border-color: rgba(0, 229, 255, 0.45); }
+      .ea-ssr-card-pink { border-color: rgba(255, 33, 140, 0.45); }
+      .ea-ssr-card-lime { border-color: rgba(198, 255, 0, 0.45); }
+      .ea-ssr-call {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        background: #FF218C;
+        color: #09090F;
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .ea-ssr-call:hover { text-decoration: none; opacity: 0.92; }
+      .ea-ssr-footer {
+        border-top: 1px solid #2C2540;
+        background: #15121F;
+        padding: 20px;
+        color: #D1CBDD;
+        font-size: 0.86rem;
+      }
+    </style>
+
+    <noscript>
+      <style>
+        #ea-boot-splash { display: none !important; }
+      </style>
+    </noscript>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://earnarena27.ai.studio/#organization",
+            "name": "CyphrWeb × OUTS11",
+            "url": "https://earnarena27.ai.studio/",
+            "logo": "https://earnarena27.ai.studio/assets/aistudio/EarnArena_Transparent_Logo_61506365.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Pune",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://www.instagram.com/cyphrweb/",
+              "https://chat.whatsapp.com/FMRIkeHuOK45pKjLTabjZZ"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "organizer support",
+              "name": "Tejas Naiknaware",
+              "telephone": "+91-80079-53204"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://earnarena27.ai.studio/#website",
+            "name": "EarnArena 2027",
+            "url": "https://earnarena27.ai.studio/",
+            "description": "EarnArena 2027 — an online student competition across Coding, Marketing, and Sales, organized from Pune, Maharashtra by CyphrWeb × OUTS11.",
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@id": "https://earnarena27.ai.studio/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is EarnArena 2027?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "EarnArena 2027 — A Side Income Marathon — is an entirely online student competition organized from Pune, Maharashtra by CyphrWeb × OUTS11 across Coding, Marketing, and Sales across two sprints."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the Sprint 01 and Sprint 02 dates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sprint 01 — Sales & Marketing: 21 Jan – 4 Feb 2027 (Break: 5–6 Feb) | Coding: 31 Jan – 14 Feb 2027 (Break: 15–16 Feb). Sprint 02 — Sales & Marketing: 7–21 Feb 2027 (Break: 22–23 Feb) | Coding: 17 Feb – 3 Mar 2027 (Break: 4–5 Mar)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the registration fees and cashback rules?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "One category: ₹99 upfront, ₹49 cashback, ₹50 effective cost. Any two categories: ₹198 upfront, ₹98 cashback, ₹100 effective cost. All three categories: ₹297 upfront, ₹147 cashback, ₹150 effective cost. Cashback applies only after bringing a first genuine paying client through CyphrWeb and organizer verification."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the rewards and interview opportunities?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The reward lineup includes Movie Tickets OR DJ Party OR Wet'nJoy Passes OR Goa Trip OR Manali Trip. A total of 60 participants receive rewards across the two sprints, and 50 eligible performers receive interview-call opportunities."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-deep-black text-on-surface font-body antialiased selection:bg-electric-pink selection:text-on-electric-pink pb-20 lg:pb-0">
-    <div id="root"></div>
+    <!-- Branded boot splash rendered as a sibling of #root so React never encounters hydration conflicts -->
+    <div id="ea-boot-splash" role="status" aria-live="polite" aria-label="Loading EarnArena 2027">
+      <div class="ea-boot-badge">
+        <img
+          src="/assets/aistudio/EarnArena_Transparent_Icon_02633b56.png"
+          alt="EarnArena"
+          width="72"
+          height="72"
+          decoding="sync"
+          fetchpriority="high"
+        />
+      </div>
+      <div>
+        <p class="ea-boot-title">EARNARENA 2027</p>
+        <p class="ea-boot-sub">Side Income Marathon</p>
+      </div>
+      <div class="ea-boot-track" aria-hidden="true">
+        <div class="ea-boot-bar"></div>
+      </div>
+      <p class="ea-boot-slow-hint">Still loading on a slow connection…</p>
+    </div>
+
+    <!-- Visually styled, accessible pre-rendered SEO content (replaced smoothly once React + intro overlay paint) -->
+    <div id="root">
+      <div class="ea-ssr-shell">
+        <header class="ea-ssr-header">
+          <div class="ea-ssr-header-inner">
+            <span class="ea-ssr-brand">
+              <img
+                src="/assets/aistudio/EarnArena_Transparent_Icon_02633b56.png"
+                alt="EarnArena logo"
+                width="34"
+                height="34"
+                class="ea-ssr-brand-icon"
+              />
+              <span>EARNARENA 2027</span>
+            </span>
+            <nav class="ea-ssr-nav" aria-label="Primary Navigation">
+              <a href="#top">Home</a>
+              <a href="#categories">Categories</a>
+              <a href="#timeline">Schedule</a>
+              <a href="#rewards">Rewards</a>
+              <a href="#faq">FAQs</a>
+            </nav>
+          </div>
+        </header>
+
+        <main id="top" class="ea-ssr-main">
+          <section class="ea-ssr-hero">
+            <span class="ea-ssr-kicker">CyphrWeb × OUTS11</span>
+            <h1 class="ea-ssr-h1">EarnArena 2027 — Side Income Marathon by CyphrWeb × OUTS11</h1>
+            <p class="ea-ssr-lead">
+              An entirely online student competition organized from Pune, Maharashtra across Coding, Marketing, and Sales featuring two sprints, real-world projects,
+              60 reward recipients, 50 interview-call opportunities, and the opportunity to earn ₹10,000+ from paid work.
+            </p>
+          </section>
+
+          <section id="categories" class="ea-ssr-grid" aria-label="Competition Categories">
+            <article class="ea-ssr-card ea-ssr-card-cyan">
+              <h2>Coding</h2>
+              <p>Web apps, AI workflows, and real-world software builds.</p>
+            </article>
+            <article class="ea-ssr-card ea-ssr-card-pink">
+              <h2>Marketing</h2>
+              <p>Short-form content, brand growth, and ad copy campaigns.</p>
+            </article>
+            <article class="ea-ssr-card ea-ssr-card-lime">
+              <h2>Sales</h2>
+              <p>B2B outreach, pitching, negotiation, and client closing.</p>
+            </article>
+          </section>
+
+          <section id="timeline" class="ea-ssr-grid" aria-label="Two-Sprint Schedule">
+            <article class="ea-ssr-card ea-ssr-card-cyan">
+              <h3>Sprint 01</h3>
+              <p>Sales &amp; Marketing: 21 Jan – 4 Feb 2027 (Break: 5–6 Feb).</p>
+              <p>Coding: 31 Jan – 14 Feb 2027 (Break: 15–16 Feb).</p>
+            </article>
+            <article class="ea-ssr-card ea-ssr-card-pink">
+              <h3>Sprint 02</h3>
+              <p>Sales &amp; Marketing: 7–21 Feb 2027 (Break: 22–23 Feb).</p>
+              <p>Coding: 17 Feb – 3 Mar 2027 (Break: 4–5 Mar).</p>
+            </article>
+          </section>
+
+          <section id="rewards" class="ea-ssr-card">
+            <h2>Rewards &amp; Opportunities</h2>
+            <p>
+              Reward lineup: Movie Tickets OR DJ Party OR Wet'nJoy Passes OR Goa Trip OR Manali Trip.
+              60 participants receive rewards across the two sprints, and 50 eligible performers receive interview-call opportunities.
+            </p>
+          </section>
+
+          <section id="faq" class="ea-ssr-grid" aria-label="Pricing, Cashback and Contact">
+            <article class="ea-ssr-card">
+              <h2>Pricing &amp; Cashback</h2>
+              <ul>
+                <li>One category: ₹99 upfront (₹49 cashback, ₹50 effective cost).</li>
+                <li>Any two categories: ₹198 upfront (₹98 cashback, ₹100 effective cost).</li>
+                <li>All three categories: ₹297 upfront (₹147 cashback, ₹150 effective cost).</li>
+              </ul>
+              <p>Cashback applies only after bringing your first genuine paying client through CyphrWeb and organizer verification.</p>
+            </article>
+            <article class="ea-ssr-card ea-ssr-card-pink">
+              <h2>Direct Contact</h2>
+              <p><strong>Tejas Naiknaware</strong><br />Lead Organiser</p>
+              <p><a href="tel:+918007953204">+91 80079 53204</a></p>
+              <a class="ea-ssr-call" href="tel:+918007953204">Call Now</a>
+            </article>
+          </section>
+        </main>
+
+        <footer class="ea-ssr-footer">
+          <div class="ea-ssr-footer-inner">
+            EARNARENA 2027 • Presented by CyphrWeb (Gap between Inspiration and Execution) × OUTS11 (Unlock My Campus).
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Failsafe so slow/errored JS never traps visitors on the splash indefinitely -->
+    <script>
+      window.__EA_SPLASH_TIMER__ = window.setTimeout(function () {
+        var el = document.getElementById('ea-boot-splash');
+        if (el) {
+          el.classList.add('is-ready');
+          window.setTimeout(function () { el.remove(); }, 320);
+        }
+      }, 12000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

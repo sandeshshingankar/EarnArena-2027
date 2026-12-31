@@ -1,5 +1,5 @@
 import React from 'react';
-import { EARNARENA_CONFIG } from '../data/earnArenaData';
+import { EARNARENA_BRAND_ASSETS, EARNARENA_CONFIG } from '../data/earnArenaData';
 import { InstagramIcon, WhatsAppIcon } from './SocialIcons';
 
 export function CommunityAndPartners() {
@@ -26,9 +26,9 @@ export function CommunityAndPartners() {
                   href={EARNARENA_CONFIG.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="magnetic-btn inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-electric-pink text-on-electric-pink font-label text-label-lg uppercase w-fit hover:opacity-95 whitespace-nowrap"
+                  className="magnetic-btn inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-lg bg-electric-pink text-on-electric-pink font-label text-label-lg uppercase w-full sm:w-fit max-w-full text-center hover:opacity-95 sm:whitespace-nowrap"
                 >
-                  <InstagramIcon className="w-5 h-5" />
+                  <InstagramIcon className="w-5 h-5 shrink-0" />
                   <span>FOLLOW @CYPHRWEB</span>
                 </a>
               </div>
@@ -51,9 +51,9 @@ export function CommunityAndPartners() {
                 href={EARNARENA_CONFIG.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="magnetic-btn inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-whatsapp-green text-on-whatsapp-green font-label text-label-lg uppercase w-fit hover:opacity-95 whitespace-nowrap"
+                className="magnetic-btn inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 rounded-lg bg-whatsapp-green text-on-whatsapp-green font-label text-label-lg uppercase w-full sm:w-fit max-w-full text-center hover:opacity-95 sm:whitespace-nowrap"
               >
-                <WhatsAppIcon className="w-5 h-5" />
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>JOIN WHATSAPP COMMUNITY</span>
               </a>
             </div>
@@ -61,27 +61,33 @@ export function CommunityAndPartners() {
         </div>
       </section>
 
-      <section className="bg-surface-container-lowest py-12 border-b border-outline-variant">
+      <section className="bg-surface-container-lowest py-12 border-b border-outline-variant" aria-label="Organising Partners">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
           <span className="font-label text-label-sm text-on-surface-variant uppercase tracking-widest">
             TWO BRANDS. ONE MISSION.
           </span>
-          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
-            <div className="bg-deep-black border border-outline-variant rounded-xl p-6 flex items-center justify-center gap-3">
-              <span className="w-9 h-9 rounded-lg bg-electric-pink text-on-electric-pink flex items-center justify-center font-headline text-title-md">
-                C
-              </span>
-              <span className="font-headline text-headline-sm text-on-surface uppercase tracking-tight">
-                CYPHRWEB
-              </span>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
+            <div className="rounded-xl border border-electric-pink/40 bg-[#03020A] px-6 py-5 sm:py-6 flex flex-col items-center justify-center min-h-[128px] shadow-[0_0_28px_rgba(255,33,140,0.12)]">
+              <img
+                src={EARNARENA_BRAND_ASSETS.cyphrwebLogoUrl}
+                alt="CyphrWeb — Gap between Inspiration and Execution"
+                width={1280}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="h-20 sm:h-24 w-auto max-w-full object-contain select-none"
+              />
             </div>
-            <div className="bg-deep-black border border-outline-variant rounded-xl p-6 flex items-center justify-center gap-3">
-              <span className="w-9 h-9 rounded-lg bg-electric-purple text-on-electric-purple flex items-center justify-center font-headline text-title-md">
-                O
-              </span>
-              <span className="font-headline text-headline-sm text-on-surface uppercase tracking-tight">
-                OUTS11
-              </span>
+            <div className="rounded-xl border border-outline bg-white px-6 py-5 sm:py-6 flex flex-col items-center justify-center min-h-[128px] shadow-sm">
+              <img
+                src={EARNARENA_BRAND_ASSETS.outs11LogoUrl}
+                alt="OUTS11 — Unlock My Campus"
+                width={577}
+                height={186}
+                loading="lazy"
+                decoding="async"
+                className="h-14 sm:h-16 w-auto max-w-full object-contain select-none"
+              />
             </div>
           </div>
         </div>

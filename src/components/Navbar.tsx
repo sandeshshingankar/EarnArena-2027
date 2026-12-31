@@ -1,52 +1,66 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { ArenaCategoryId, EARNARENA_CONFIG, NAV_LINKS } from '../data/earnArenaData';
-import { ArenaLogoIcon, InstagramIcon, WhatsAppIcon } from './SocialIcons';
+import {
+  ArenaCategoryId,
+  EARNARENA_CONFIG,
+  NAV_LINKS,
+} from '../data/earnArenaData';
+import { InteractiveEarnArenaLogo } from './InteractiveEarnArenaLogo';
+import { InstagramIcon, WhatsAppIcon } from './SocialIcons';
 
 interface NavbarProps {
   onOpenArena: (preset?: ArenaCategoryId) => void;
-  hasRegisteredPass?: boolean;
 }
 
-export function Navbar({ onOpenArena, hasRegisteredPass }: NavbarProps) {
+export function Navbar({ onOpenArena }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    const onResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header className="bg-deep-black/95 border-b border-outline-variant sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-3 min-w-0">
-          <span
-            className="w-10 h-10 rounded-lg pink-purple-cta flex items-center justify-center shrink-0"
-            aria-hidden="true"
-          >
-            <ArenaLogoIcon className="w-6 h-6 text-on-electric-pink" />
-          </span>
-          <div className="flex flex-col min-w-0">
-            <span className="font-headline text-title-md text-on-surface tracking-tight truncate">
-              EARNARENA 2027
-            </span>
-            <span className="font-label text-label-sm text-on-surface-variant truncate">
-              CYPHRWEB × OUTS11
-            </span>
-          </div>
-        </a>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 min-h-[82px] sm:min-h-[96px] xl:min-h-[104px] py-1.5 flex items-center justify-between gap-2 sm:gap-4">
+        <InteractiveEarnArenaLogo />
 
         <nav
-          className="hidden lg:flex items-center gap-6 font-label text-label-lg"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 font-label text-label-lg"
           aria-label="Primary Navigation"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-on-surface-variant hover:text-on-surface transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="py-2 text-on-surface-variant hover:text-on-surface transition-colors duration-150 whitespace-nowrap shrink-0 rounded-md"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <a
             href={EARNARENA_CONFIG.instagramUrl}
             target="_blank"
@@ -68,15 +82,17 @@ export function Navbar({ onOpenArena, hasRegisteredPass }: NavbarProps) {
           <button
             type="button"
             onClick={() => onOpenArena()}
-            className="magnetic-btn hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-electric-pink text-on-electric-pink font-label text-label-lg whitespace-nowrap hover:opacity-95 cursor-pointer shrink-0"
+            className="magnetic-btn ea-register-btn hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-label text-label-lg whitespace-nowrap cursor-pointer shrink-0"
           >
-            <span>{hasRegisteredPass ? 'MY ARENA PASS' : 'REGISTER NOW'}</span>
+            <span className="relative z-10">Register Now</span>
           </button>
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-drawer"
             className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? (
@@ -89,21 +105,35 @@ export function Navbar({ onOpenArena, hasRegisteredPass }: NavbarProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-surface-container-lowest border-t border-outline-variant px-4 py-5">
+        <div
+          id="mobile-navigation-drawer"
+          className="lg:hidden bg-surface-container-lowest border-t border-outline-variant px-4 py-5 space-y-3"
+        >
           <nav className="grid grid-cols-2 gap-3" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg border border-outline-variant bg-deep-black font-label text-label-md text-on-surface"
+                className="min-h-[44px] flex items-center justify-center px-3 py-2.5 rounded-lg border border-outline-variant bg-deep-black font-label text-label-md text-on-surface text-center hover:border-electric-purple transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </nav>
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenArena();
+            }}
+            className="ea-register-btn w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-label text-label-lg uppercase whitespace-nowrap cursor-pointer"
+          >
+            <span className="relative z-10">Register Now</span>
+          </button>
         </div>
       )}
     </header>
   );
 }
+
